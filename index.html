@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>VibeCut Mobile</title>
+<link rel="stylesheet" href="css/style.css">
+<!-- manifest.json is injected by JS only over http(s): browsers block it on file:// (CORS) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂️</text></svg>">
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-media" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.2 9.4v5.2l4.4-2.6z" fill="currentColor"/></symbol>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 18V6.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-sticker" viewBox="0 0 24 24"><path d="M20 12.5A8 8 0 1111.5 4"/><path d="M20 12.5c-4.4.4-7.700-2-8.500-8.500"/><path d="M8.800 11.500h.01M8.500 15c1 1 2 1.500 3.200 1.500"/></symbol>
+<symbol id="i-effects" viewBox="0 0 24 24"><path d="M10 4l1.700 4.800L16.500 10.500l-4.800 1.700L10 17l-1.700-4.800L3.500 10.500l4.800-1.700z"/><path d="M18 14l.8 2.200L21 17l-2.200.8L18 20l-.8-2.200L15 17l2.200-.8z"/></symbol>
+<symbol id="i-transition" viewBox="0 0 24 24"><rect x="3" y="6" width="10" height="12" rx="1.800"/><rect x="11" y="6" width="10" height="12" rx="1.800"/></symbol>
+<symbol id="i-captions" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M7 11h3.500M7 14.500h6M14 11h3M15.500 14.500H17"/></symbol>
+<symbol id="i-filters" viewBox="0 0 24 24"><circle cx="9" cy="9.500" r="5"/><circle cx="15" cy="9.500" r="5"/><circle cx="12" cy="15" r="5"/></symbol>
+<symbol id="i-adjust" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500" fill="currentColor"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 6L4 10l4 4"/><path d="M4 10h10a5 5 0 010 10h-3"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M16 6l4 4-4 4"/><path d="M20 10H10a5 5 0 000 10h3"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7H4.500v10H8M16 7h3.500v10H16"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+<symbol id="i-trimL" viewBox="0 0 24 24"><path d="M6 4v16"/><path d="M10 12h10M14 8l-4 4 4 4"/></symbol>
+<symbol id="i-trimR" viewBox="0 0 24 24"><path d="M18 4v16"/><path d="M14 12H4M10 8l4 4-4 4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></symbol>
+<symbol id="i-freeze" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M4.200 16.500l15.600-9"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.500 4L17 12H5"/></symbol>
+<symbol id="i-magnet" viewBox="0 0 24 24"><path d="M6 3v9a6 6 0 0012 0V3h-4v9a2 2 0 01-4 0V3z"/><path d="M6 7h4M14 7h4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/></symbol>
+<symbol id="i-zoomin" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></symbol>
+<symbol id="i-zoomout" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h3.500v16H7zM13.500 4H17v16h-3.500z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M16.500 5L8 12l8.500 7z" fill="currentColor"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M7.500 5L16 12l-8.500 7z" fill="currentColor"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M19 5l-9 7 9 7z" fill="currentColor"/></symbol>
+<symbol id="i-end" viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M5 5l9 7-9 7z" fill="currentColor"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.500"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></symbol>
+<symbol id="i-safe" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.500"/><rect x="6.500" y="8.500" width="11" height="7"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.500l5 5M22 9.500l-5 5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 017.500-2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.500"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+<symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.500"/><path d="M16 10.500l5-3v9l-5-3"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V6.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="16.500" cy="16" r="2.500" fill="currentColor"/></symbol>
+<symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V4M7.500 8.500L12 4l4.500 4.500M5 20h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-al-l" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></symbol>
+<symbol id="i-al-c" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></symbol>
+<symbol id="i-al-r" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></symbol>
+<symbol id="i-kf" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/></symbol>
+</defs>
+</svg>
+
+<div id="loading" class="loading-screen" aria-busy="true" aria-label="Loading VibeCut">
+  <div class="loading-spinner"></div>
+  <p>VibeCut</p>
+  <span class="loading-text">Preparing your studio…</span>
+</div>
+
+<div id="app" class="app hidden">
+  <!-- Top bar (CapCut-style) -->
+  <header id="topbar">
+    <button id="btnMenu" class="ibtn" aria-label="Project menu" title="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <div class="pname" id="projNameWrap" title="Tap to rename">
+      <span id="projName">Untitled</span>
+      <small id="saveState">Saved</small>
+    </div>
+    <span class="topbar-spacer"></span>
+    <button id="btnUndoTop" class="ibtn" aria-label="Undo" title="Undo"><svg class="ic"><use href="#i-undo"/></svg></button>
+    <button id="btnRedoTop" class="ibtn" aria-label="Redo" title="Redo"><svg class="ic"><use href="#i-redo"/></svg></button>
+    <button id="btnExportTop" class="btn primary small" title="Export">Export</button>
+  </header>
+
+  <!-- Preview -->
+  <section id="previewArea">
+    <div id="previewWrapper" class="preview-wrapper">
+      <canvas id="previewCanvas" class="preview-canvas"></canvas>
+      <button id="bigPlay" class="big-play" aria-label="Play or pause"><svg class="ic"><use href="#i-play"/></svg></button>
+    </div>
+  </section>
+
+  <!-- Transport -->
+  <div id="transport">
+    <span id="timecode" class="timecode" aria-live="off">00:00:00:00 / 00:00:00:00</span>
+    <div class="transport-btns">
+      <button id="tStart" class="ibtn" aria-label="Go to start" title="Start"><svg class="ic"><use href="#i-start"/></svg></button>
+      <button id="tPrev" class="ibtn" aria-label="Previous frame" title="Previous frame"><svg class="ic sm"><use href="#i-prev"/></svg></button>
+      <button id="tPlay" class="ibtn play-btn" aria-label="Play or pause" title="Play / pause"><svg class="ic"><use href="#i-play"/></svg></button>
+      <button id="tNext" class="ibtn" aria-label="Next frame" title="Next frame"><svg class="ic sm"><use href="#i-next"/></svg></button>
+      <button id="tEnd" class="ibtn" aria-label="Go to end" title="End"><svg class="ic"><use href="#i-end"/></svg></button>
+      <button id="tLoop" class="ibtn" aria-label="Loop playback" title="Loop"><svg class="ic"><use href="#i-loop"/></svg></button>
+    </div>
+    <div class="transport-right">
+      <button id="tGrid" class="ibtn" aria-label="Toggle grid" title="Grid"><svg class="ic sm"><use href="#i-grid"/></svg></button>
+      <button id="tSafe" class="ibtn" aria-label="Toggle safe zones" title="Safe zones"><svg class="ic sm"><use href="#i-safe"/></svg></button>
+      <button id="tFull" class="ibtn" aria-label="Fullscreen preview" title="Fullscreen"><svg class="ic sm"><use href="#i-full"/></svg></button>
+      <select id="bRatioMobile" class="ratio-select" aria-label="Canvas ratio" title="Canvas ratio"></select>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <section id="timelineSection">
+    <div id="tlToolbar">
+      <button id="btnMagnet" class="tglbtn on" title="Magnetic main track"><svg class="ic sm"><use href="#i-magnet"/></svg><span>Magnet</span></button>
+      <button id="btnSnap" class="tglbtn on" title="Snapping"><svg class="ic sm"><use href="#i-link"/></svg><span>Snap</span></button>
+      <button id="btnMarker" class="tglbtn" title="Add marker at playhead"><svg class="ic sm"><use href="#i-flag"/></svg><span>Marker</span></button>
+      <span class="topbar-spacer"></span>
+      <button id="btnZoomOut" class="ibtn" aria-label="Zoom timeline out" title="Zoom out"><svg class="ic sm"><use href="#i-zoomout"/></svg></button>
+      <button id="btnZoomFit" class="ibtn" aria-label="Zoom timeline to fit" title="Fit timeline"><svg class="ic sm"><use href="#i-fit"/></svg></button>
+      <button id="btnZoomIn" class="ibtn" aria-label="Zoom timeline in" title="Zoom in"><svg class="ic sm"><use href="#i-zoomin"/></svg></button>
+      <button id="btnAddTrack" class="tglbtn" title="Add track"><svg class="ic sm"><use href="#i-plus"/></svg><span>Track</span></button>
+    </div>
+    <div id="timeline" class="timeline" role="region" aria-label="Timeline" tabindex="0">
+      <div class="timeline-header">
+        <div id="tlRuler" class="tl-ruler" aria-hidden="true"></div>
+      </div>
+      <canvas id="tlCanvas" class="tl-canvas" aria-hidden="true"></canvas>
+      <div id="tlTracks" class="tl-tracks" role="list" aria-label="Tracks"></div>
+      <div id="playhead" class="playhead" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Library panel (Desktop Panels, in-flow bottom sheet) -->
+  <section id="libraryPanel" class="sheet-panel" hidden aria-label="Tools library">
+    <div class="panel-head">
+      <span class="panel-title" id="libTitle">Media</span>
+      <button class="ibtn" data-close-panel aria-label="Close panel"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <nav id="libNav" aria-label="Library categories"></nav>
+    <div id="libBody"></div>
+  </section>
+
+  <!-- Inspector panel (Desktop Inspector, in-flow bottom sheet) -->
+  <section id="inspectorPanel" class="sheet-panel" hidden aria-label="Clip inspector">
+    <div class="panel-head">
+      <span class="panel-title" id="inspTitle">Edit</span>
+      <button class="ibtn" data-close-panel aria-label="Close inspector"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="inspector"></div>
+  </section>
+
+  <!-- Bottom dock (CapCut-style tools) -->
+  <nav id="dock" aria-label="Editing tools">
+    <button class="dock-btn" data-tool="edit"><svg class="ic"><use href="#i-adjust"/></svg><span>Edit</span></button>
+    <button class="dock-btn" data-tool="media"><svg class="ic"><use href="#i-media"/></svg><span>Media</span></button>
+    <button class="dock-btn" data-tool="audio"><svg class="ic"><use href="#i-audio"/></svg><span>Audio</span></button>
+    <button class="dock-btn" data-tool="text"><svg class="ic"><use href="#i-text"/></svg><span>Text</span></button>
+    <button class="dock-btn" data-tool="stickers"><svg class="ic"><use href="#i-sticker"/></svg><span>Stickers</span></button>
+    <button class="dock-btn" data-tool="effects"><svg class="ic"><use href="#i-effects"/></svg><span>Effects</span></button>
+    <button class="dock-btn" data-tool="trans"><svg class="ic"><use href="#i-transition"/></svg><span>Transitions</span></button>
+    <button class="dock-btn" data-tool="captions"><svg class="ic"><use href="#i-captions"/></svg><span>Captions</span></button>
+    <button class="dock-btn" data-tool="filters"><svg class="ic"><use href="#i-filters"/></svg><span>Filters</span></button>
+    <button class="dock-btn" data-tool="adjust"><svg class="ic"><use href="#i-adjust"/></svg><span>Adjust layer</span></button>
+    <button class="dock-btn" data-tool="canvas"><svg class="ic"><use href="#i-grid"/></svg><span>Canvas</span></button>
+    <button class="dock-btn" data-tool="record"><svg class="ic"><use href="#i-record"/></svg><span>Record</span></button>
+    <button class="dock-btn export" data-tool="export"><svg class="ic"><use href="#i-export"/></svg><span>Export</span></button>
+  </nav>
+</div>
+
+<input type="file" id="fileIn" multiple accept="video/*,audio/*,image/*,.srt,.vtt,.ttf,.otf,.woff,.woff2" style="display:none">
+<input type="file" id="camIn" accept="image/*,video/*" capture="environment" style="display:none">
+
+<!-- Desktop core (shared with VibeCut Desktop) -->
+<script src="../source/VibeCut/js/util.js"></script>
+<script src="../source/VibeCut/js/store.js"></script>
+<script src="../source/VibeCut/js/engine.js"></script>
+<script src="../source/VibeCut/js/fx.js"></script>
+<script src="../source/VibeCut/js/media.js"></script>
+<script src="../source/VibeCut/js/projectfile.js"></script>
+<script src="../source/VibeCut/js/actions.js"></script>
+<script src="../source/VibeCut/js/export.js"></script>
+<script src="../source/VibeCut/js/thumbs.js"></script>
+<!-- Desktop library + inspector (reused verbatim, restyled as bottom sheets) -->
+<script src="../source/VibeCut/js/panels.js"></script>
+<script src="../source/VibeCut/js/inspector.js"></script>
+
+<!-- Hammer.js for gestures (local copy) -->
+<script src="lib/hammer.min.js"></script>
+
+<!-- Mobile shell modules (app.js LAST) -->
+<script src="js/timeline.js"></script>
+<script src="js/preview.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  // PWA manifest + service worker only work over http(s) in a secure context.
+  // On file:// the browser blocks manifest.json (CORS, origin null) - skip both.
+  const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+  if (isHttp) {
+    const mf = document.createElement('link');
+    mf.rel = 'manifest'; mf.href = 'manifest.json';
+    document.head.appendChild(mf);
+  }
+  if (isHttp && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  // Prevent pull-to-refresh on iOS (allow scrolling inside panels/timeline)
+  document.body.addEventListener('touchmove', e => {
+    if (e.target.closest && e.target.closest('.timeline, .preview-wrapper, .sheet-panel, .modal-ov, #dock')) return;
+    e.preventDefault();
+  }, { passive: false });
+</script>
+</body>
+</html>
