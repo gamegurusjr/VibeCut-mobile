@@ -182,19 +182,19 @@
 <input type="file" id="fileIn" multiple accept="video/*,audio/*,image/*,.srt,.vtt,.ttf,.otf,.woff,.woff2" style="display:none">
 <input type="file" id="camIn" accept="image/*,video/*" capture="environment" style="display:none">
 
-<!-- Desktop core (shared with VibeCut Desktop) -->
-<script src="../source/VibeCut/js/util.js"></script>
-<script src="../source/VibeCut/js/store.js"></script>
-<script src="../source/VibeCut/js/engine.js"></script>
-<script src="../source/VibeCut/js/fx.js"></script>
-<script src="../source/VibeCut/js/media.js"></script>
-<script src="../source/VibeCut/js/projectfile.js"></script>
-<script src="../source/VibeCut/js/actions.js"></script>
-<script src="../source/VibeCut/js/export.js"></script>
-<script src="../source/VibeCut/js/thumbs.js"></script>
-<!-- Desktop library + inspector (reused verbatim, restyled as bottom sheets) -->
-<script src="../source/VibeCut/js/panels.js"></script>
-<script src="../source/VibeCut/js/inspector.js"></script>
+<!-- App core (bundled in js/core/, self-contained) -->
+<script src="js/core/util.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/engine.js"></script>
+<script src="js/core/fx.js"></script>
+<script src="js/core/media.js"></script>
+<script src="js/core/projectfile.js"></script>
+<script src="js/core/actions.js"></script>
+<script src="js/core/export.js"></script>
+<script src="js/core/thumbs.js"></script>
+<!-- Library + inspector (bundled in js/core/, restyled as bottom sheets) -->
+<script src="js/core/panels.js"></script>
+<script src="js/core/inspector.js"></script>
 
 <!-- Hammer.js for gestures (local copy) -->
 <script src="lib/hammer.min.js"></script>

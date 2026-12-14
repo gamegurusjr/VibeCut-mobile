@@ -1,25 +1,24 @@
 // VibeCut Mobile - Service Worker
-const CACHE_NAME = 'vibecut-mobile-v1';
+const CACHE_NAME = 'vibecut-mobile-v2';
 const ASSETS = [
   './index.html',
   './css/style.css',
   './js/app.js',
-  './js/panels.js',
   './js/timeline.js',
   './js/preview.js',
-  './js/inspector.js',
   './js/mobile.js',
+  './js/core/util.js',
+  './js/core/store.js',
+  './js/core/engine.js',
+  './js/core/fx.js',
+  './js/core/media.js',
+  './js/core/projectfile.js',
+  './js/core/actions.js',
+  './js/core/export.js',
+  './js/core/thumbs.js',
+  './js/core/panels.js',
+  './js/core/inspector.js',
   './manifest.json',
-  '../source/VibeCut/util.js',
-  '../source/VibeCut/store.js',
-  '../source/VibeCut/engine.js',
-  '../source/VibeCut/fx.js',
-  '../source/VibeCut/media.js',
-  '../source/VibeCut/projectfile.js',
-  '../source/VibeCut/actions.js',
-  '../source/VibeCut/export.js',
-  '../source/VibeCut/thumbs.js',
-  '../source/VibeCut/bus.js',
   './lib/hammer.min.js'
 ];
 
